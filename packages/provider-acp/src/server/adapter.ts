@@ -3123,6 +3123,12 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
         >(null);
         const activeRuntimePolicy =
           yield* Ref.make<ProviderAdapter.ProviderAdapterRuntimePolicy | null>(null);
+        // Session mode and config derive from more of the policy than its runtime mode.
+        const sessionPolicyKey = (policy: ProviderAdapter.ProviderAdapterRuntimePolicy) =>
+          JSON.stringify([
+            flavor.sessionModeForPolicy?.(policy),
+            flavor.sessionConfigForPolicy?.(policy),
+          ]);
         const promptInstructionStates = yield* Ref.make(new Map<string, T3AcpInstructionState>());
         const promptRuntimeInstructions = yield* Ref.make(new Map<string, string>());
         const deliveredAppContext = yield* Ref.make(new Map<string, ReadonlyMap<string, string>>());
@@ -10029,7 +10035,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 if (
                   option === undefined ||
                   option.type !== "select" ||
-                  (policyMode !== undefined && option.category === "mode")
+                  (policyMode !== undefined && (option.category === "mode" || option.id === "mode"))
                 )
                   continue;
                 const choices = option.options.flatMap((entry) =>
@@ -11732,7 +11738,9 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 configuredInteractionMode !== turnInput.runtimePolicy.interactionMode ||
                 (yield* Ref.get(configuredRuntimeMode)) !== turnInput.runtimePolicy.runtimeMode ||
                 configuredRuntimePolicy === null ||
-                configuredRuntimePolicy.maxRuntimeMode !== turnInput.runtimePolicy.maxRuntimeMode
+                configuredRuntimePolicy.maxRuntimeMode !== turnInput.runtimePolicy.maxRuntimeMode ||
+                sessionPolicyKey(configuredRuntimePolicy) !==
+                  sessionPolicyKey(turnInput.runtimePolicy)
               ) {
                 const currentSessionSetup = yield* Ref.get(activeSessionSetup);
                 if (currentSessionSetup === null) {

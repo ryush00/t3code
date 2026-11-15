@@ -955,17 +955,19 @@ describe("AcpAdapter", () => {
       modeIds: "plain",
       planModeId: "architect",
       buildModeId: "ask",
+      autoModeId: "code",
       labels: ["Ask", "Architect"] as const,
     },
     {
       modeIds: "Copilot URL",
       planModeId: "https://agentclientprotocol.com/protocol/session-modes#plan",
       buildModeId: "https://agentclientprotocol.com/protocol/session-modes#agent",
+      autoModeId: "https://agentclientprotocol.com/protocol/session-modes#autopilot",
       labels: ["Agent", "Plan"] as const,
     },
   ])(
-    "refreshes ACP prompt instructions and native mode when the interaction mode changes ($modeIds mode ids)",
-    ({ planModeId, buildModeId, labels }) =>
+    "refreshes ACP prompt instructions and native mode when the interaction or permission mode changes ($modeIds mode ids)",
+    ({ planModeId, buildModeId, autoModeId, labels }) =>
       Effect.gen(function* () {
         const instanceId = ProviderInstanceId.make("acp-test-instruction-transitions");
         const threadId = ThreadId.make("thread-acp-instruction-transitions");
@@ -978,12 +980,23 @@ describe("AcpAdapter", () => {
         const acp = yield* openAcpHarness({
           instanceId,
           threadId,
+          flavor: {
+            sessionModeForPolicy: ({ runtimeMode, sandboxPolicy }) =>
+              sandboxPolicy !== undefined
+                ? buildModeId
+                : runtimeMode === "auto"
+                  ? autoModeId
+                  : runtimeMode === "approval-required"
+                    ? buildModeId
+                    : undefined,
+          },
           runtime: {
             configOptions: [
               DEFAULT_CONFIG_OPTIONS()[0]!,
               selectOpt("mode", "Mode", "mode", buildModeId, [
                 [buildModeId, labels[0]],
                 [planModeId, labels[1]],
+                [autoModeId, "Autopilot"],
               ]),
             ],
           },
@@ -1041,6 +1054,28 @@ describe("AcpAdapter", () => {
         });
         assert.include(restored.prompt, "T3 Code interaction mode: Default");
         assert.deepEqual(restored.modeSets, [buildModeId]);
+
+        const auto = yield* runTurn("Use auto mode.", {
+          runtimePolicy: { runtimeMode: "auto" },
+        });
+        assert.deepEqual(auto.modeSets, [autoModeId]);
+        const readOnly = yield* runTurn("Limit the sandbox.", {
+          runtimePolicy: { runtimeMode: "auto", sandboxPolicy: { type: "readOnly" } },
+        });
+        assert.deepEqual(readOnly.modeSets, [buildModeId]);
+        const backToAuto = yield* runTurn("Restore auto mode.", {
+          runtimePolicy: { runtimeMode: "auto" },
+        });
+        assert.deepEqual(backToAuto.modeSets, [autoModeId]);
+        const autoPlan = yield* runTurn("Plan in auto mode.", {
+          runtimePolicy: { runtimeMode: "auto", interactionMode: "plan" },
+        });
+        assert.deepEqual(autoPlan.modeSets, [planModeId]);
+        const approval = yield* runTurn("Require approval after planning.", {
+          runtimePolicy: { runtimeMode: "approval-required", interactionMode: "default" },
+        });
+        assert.deepEqual(approval.modeSets, [buildModeId]);
+        assert.equal(acp.spawnCount(), 1);
 
         const switched = yield* runTurn("Switch models.", {
           modelSelection: { instanceId, model: "composer-2" },
