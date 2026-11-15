@@ -514,6 +514,8 @@ export function makeAntigravityAcpAdapterFlavor(
       return appliedModel;
     }),
     sessionModeForPolicy: (policy) => antigravityPermissionMode(policy.runtimeMode),
+    requiresRuntimeRestartForPolicyChange: (previous, next) =>
+      (previous.runtimeMode === "full-access") !== (next.runtimeMode === "full-access"),
     runtimeModeForSessionMode: antigravityRuntimeModeForSessionMode,
     clientFileSystem: {
       readTextFile: (request, cwd, extraRoots) =>

@@ -40,6 +40,7 @@ import {
   type AcpRuntimePolicy,
 } from "@t3tools/provider-acp/server/clientPolicy";
 import { collectSessionConfigOptionValues } from "@t3tools/provider-acp/server/runtimeModel";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
 import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
 import { getProviderOptionCurrentValue } from "@t3tools/shared/model";
 import { T3_MCP_TOOL_NAMES } from "@t3tools/shared/t3McpToolPresentation";
@@ -93,6 +94,7 @@ export interface AntigravityAcpRuntimeInput extends Omit<
   readonly profileMcpNames?: ReadonlyArray<string>;
   /** Named to the session's stdio MCP servers, which cannot inherit it from a shared agy. */
   readonly threadId?: string | undefined;
+  readonly runtimePolicy?: ProviderAdapter.ProviderAdapterRuntimePolicy;
 }
 
 // `agy acp` 1.5.0 steers a running turn with the next prompt; the 1.4 harness queues it.
