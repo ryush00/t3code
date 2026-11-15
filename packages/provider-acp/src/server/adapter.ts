@@ -3419,6 +3419,12 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
         // The policy the live process was started with, or last configured for.
         const activeRuntimePolicy =
           yield* Ref.make<ProviderAdapter.ProviderAdapterRuntimePolicy | null>(null);
+        // Session mode and config derive from more of the policy than its runtime mode.
+        const sessionPolicyKey = (policy: ProviderAdapter.ProviderAdapterRuntimePolicy) =>
+          JSON.stringify([
+            flavor.sessionModeForPolicy?.(policy),
+            flavor.sessionConfigForPolicy?.(policy),
+          ]);
         const deliveredAppContext = yield* Ref.make(new Map<string, ReadonlyMap<string, string>>());
         // Unique markers keep delayed prompt completions from clearing later compactions.
         const compactionMarkers = yield* Ref.make(new Map<string, symbol>());
@@ -11026,7 +11032,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 if (
                   option === undefined ||
                   option.type !== "select" ||
-                  (policyMode !== undefined && option.category === "mode")
+                  (policyMode !== undefined && (option.category === "mode" || option.id === "mode"))
                 )
                   continue;
                 const choices = option.options.flatMap((entry) =>
@@ -13056,7 +13062,9 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 configuredInteractionMode !== turnInput.runtimePolicy.interactionMode ||
                 (yield* Ref.get(configuredRuntimeMode)) !== turnInput.runtimePolicy.runtimeMode ||
                 configuredRuntimePolicy === null ||
-                configuredRuntimePolicy.maxRuntimeMode !== turnInput.runtimePolicy.maxRuntimeMode
+                configuredRuntimePolicy.maxRuntimeMode !== turnInput.runtimePolicy.maxRuntimeMode ||
+                sessionPolicyKey(configuredRuntimePolicy) !==
+                  sessionPolicyKey(turnInput.runtimePolicy)
               ) {
                 const currentSessionSetup = yield* Ref.get(activeSessionSetup);
                 if (currentSessionSetup === null) {
