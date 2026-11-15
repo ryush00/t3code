@@ -3242,10 +3242,15 @@ describe("AntigravityAdapter runtime mode ceiling", () => {
 
   it.effect("leaving Plan keeps the permission mode the thread has now", () =>
     Effect.gen(function* () {
-      const agy = yield* openAgyHarness({ runtimeMode: "full-access", interactionMode: "plan" });
+      const agy = yield* openAgyHarness({
+        runtimeMode: "full-access",
+        interactionMode: "plan",
+        runtime: { onSetMode: () => Effect.succeed({}) },
+      });
       yield* agy.thread.turn("proceed", {
         runtimePolicy: { runtimeMode: "approval-required", interactionMode: "default" },
       });
+      assert.strictEqual(agy.spawnCount(), 2);
       assert.deepEqual(agy.controller().modeWrites().at(-1), "default");
     }).pipe(Effect.provide(layerSession)),
   );
@@ -4042,5 +4047,23 @@ describe("AntigravityAdapter forwarded child tool calls", () => {
         );
         assert.deepEqual(rootReadStatuses, ["running", "completed"]);
       }).pipe(Effect.provide(layerSession)),
+  );
+});
+
+describe("AntigravityAdapter full-access restart", () => {
+  it.effect("restarts the runtime when a turn switches to full-access", () =>
+    Effect.gen(function* () {
+      const spawnedRuntimeModes: Array<RuntimeMode | undefined> = [];
+      const agy = yield* openAgyHarness({
+        runtimeMode: "approval-required",
+        runtime: (_index, input) => {
+          spawnedRuntimeModes.push(input.runtimePolicy?.runtimeMode);
+          return {};
+        },
+      });
+      yield* agy.thread.turn("continue");
+      yield* agy.thread.turn("proceed", { runtimePolicy: { runtimeMode: "full-access" } });
+      assert.deepEqual(spawnedRuntimeModes, ["approval-required", "full-access"]);
+    }).pipe(Effect.provide(layerSession)),
   );
 });

@@ -583,7 +583,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
         const workspace = yield* fs.makeTempDirectoryScoped();
         const modelSelection = { instanceId: h.instance.instanceId, model: "gemini-test-low" };
         const decodeJson = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
-        // The agy CLI rejects `yolo` and `auto_edit`; it stays in `default` and T3 answers its requests.
+        // The agy CLI bypasses permissions via CLI flag for full-access and keeps non-advertised modes at `default`.
         h.controls.selected = yield* h.makeExecutable("runtime cli", { initialMode: "auto_edit" });
         for (const runtimeMode of [
           "full-access",
@@ -632,6 +632,7 @@ it.layer(layerTest)("AntigravityDriver", (it) => {
             "antigravity-acp",
             "--log-file",
             expect.stringMatching(/[/\\]antigravity-acp[/\\]log[/\\]acp-server-t3-[^/\\]+\.log$/),
+            ...(runtimeMode === "full-access" ? ["--dangerously-skip-permissions"] : []),
           ]);
           expect(
             (yield* h.readRequests)
