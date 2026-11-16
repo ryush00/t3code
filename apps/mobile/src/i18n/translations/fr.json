@@ -14185,5 +14185,16 @@
   ],
   "c868b348e6b2f4b0": "Retirer de la file d’attente",
   "a8edc9a3b31cf829": "Retirer de la file d’attente ?",
-  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions."
+  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions.",
+  "efddc3e02a35bca2": ["'", ["name"], "' est vide."],
+  "b161cd4c37942d36": [
+    "'",
+    ["name"],
+    "' n'est pas pris en charge par GitHub. Joignez des fichiers PNG, JPEG, GIF, WebP, SVG, MP4, MOV ou WebM."
+  ],
+  "205d85cace37378e": ["Envoi de ", ["count"], " fichiers…"],
+  "0aee08e67710bcda": "Envoi du fichier…",
+  "ecdd1c37345b5114": "Joindre un fichier",
+  "4fd2cf228067c2f3": "Impossible d'ouvrir la photothèque",
+  "cb6ab777b41cbc85": "Impossible d'ouvrir le sélecteur de fichiers"
 }

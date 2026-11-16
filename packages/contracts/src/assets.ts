@@ -110,6 +110,7 @@ export const AssetCreateUrlResult = Schema.Struct({
 export type AssetCreateUrlResult = typeof AssetCreateUrlResult.Type;
 
 export const ATTACHMENT_UPLOAD_URL_TTL_MS = 10 * 60_000;
+export const PULL_REQUEST_ATTACHMENT_MAX_BYTES = 100 * 1024 * 1024;
 
 const ImageAttachmentCreateUploadUrlInput = Schema.Struct({
   type: Schema.optionalKey(Schema.Literal("image")),
@@ -132,10 +133,21 @@ const fileAttachmentCreateUploadUrlInput = (maxBytes: number) =>
     ),
   });
 
+const PullRequestAttachmentCreateUploadUrlInput = Schema.Struct({
+  type: Schema.Literal("pull-request"),
+  name: TrimmedNonEmptyString.check(Schema.isMaxLength(255)),
+  mimeType: TrimmedNonEmptyString.check(Schema.isMaxLength(100)),
+  sizeBytes: NonNegativeInt.check(
+    Schema.isGreaterThanOrEqualTo(1),
+    Schema.isLessThanOrEqualTo(PULL_REQUEST_ATTACHMENT_MAX_BYTES),
+  ),
+});
+
 /** The server refuses a file past the usual cap unless the upload arrives on a direct route. */
 export const AttachmentCreateUploadUrlInput = Schema.Union([
   ImageAttachmentCreateUploadUrlInput,
   fileAttachmentCreateUploadUrlInput(PROVIDER_SEND_TURN_MAX_DIRECT_FILE_BYTES),
+  PullRequestAttachmentCreateUploadUrlInput,
 ]);
 /** Uploads an agent tool prepares stay within the usual cap. */
 export const AgentAttachmentCreateUploadUrlInput = Schema.Union([

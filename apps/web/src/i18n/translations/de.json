@@ -23492,5 +23492,17 @@
   "f706aecb14cff5d5": ["Eingabe: ", ["tokens"], ", ", ["cached"], " im Cache"],
   "4dfea773d58f15a8": ["Eingabe: ", ["tokens"]],
   "a9de1f058a7e1f55": ["Ausgabe: ", ["tokens"]],
-  "1e4248d235c665e5": "Antigravity-Summen lassen Subagent-Aufrufe aus, die nur in Transkripten erfasst sind."
+  "1e4248d235c665e5": "Antigravity-Summen lassen Subagent-Aufrufe aus, die nur in Transkripten erfasst sind.",
+  "efddc3e02a35bca2": ["'", ["name"], "' ist leer."],
+  "b161cd4c37942d36": [
+    "'",
+    ["name"],
+    "' wird von GitHub nicht unterstützt. Hänge PNG-, JPEG-, GIF-, WebP-, SVG-, MP4-, MOV- oder WebM-Dateien an."
+  ],
+  "150c59747cd2f473": "Datei konnte nicht angehängt werden",
+  "12aa207e000c1db5": "Warte, bis die Datei-Uploads abgeschlossen sind, bevor du absendest.",
+  "eab63091b361d29e": "Dateien an Markdown anhängen",
+  "0aee08e67710bcda": "Datei wird hochgeladen…",
+  "205d85cace37378e": [["count"], " Dateien werden hochgeladen…"],
+  "17b77a74e2e599a1": "Dateien anhängen, einfügen oder ablegen"
 }
