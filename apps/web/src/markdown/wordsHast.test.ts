@@ -442,7 +442,13 @@ describe("wordsHast", () => {
         kind: "reference" as const,
       }));
     const html = wordsHtml("See #12 and `#13`.\n\n![shot](/api/attachments/1)", {
-      extensions: { changeRequest: { repositoryUrl: "https://forge.dev/o/r", autolinks } },
+      extensions: {
+        changeRequest: {
+          provider: "gitcafe",
+          url: "https://forge.dev/o/r/pulls/1",
+          autolinks,
+        },
+      },
     });
     expect(html).toContain(
       '<a href="https://forge.dev/o/r/pull/12" data-pull-request-autolink="reference">#12</a>',
@@ -481,7 +487,11 @@ describe("wordsHast", () => {
   });
 
   it("keeps a change request's backslash-escaped brackets as text, as its forge does", () => {
-    const changeRequest = { repositoryUrl: "https://github.com/o/r", autolinks: null };
+    const changeRequest = {
+      provider: "github",
+      url: "https://github.com/o/r/pull/1",
+      autolinks: null,
+    };
     const html = wordsHtml("- [T-1](https://x.dev/T-1) - \\[Endpoint MFE\\] text, \\(foo bar\\)", {
       math: true,
       extensions: { changeRequest },
