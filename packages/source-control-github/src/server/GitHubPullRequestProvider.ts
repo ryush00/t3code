@@ -35,6 +35,7 @@ import type {
   GitHubWorkflowRunApproval,
 } from "./gitHubPullRequestJson.ts";
 import { definition } from "../shared/definition.ts";
+import { isGitHubUploadHost } from "./gitHubAttachmentUpload.ts";
 
 /**
  * `review-requested:<viewer>` search rows include the viewer's team requests, which name no login,
@@ -55,6 +56,7 @@ function withViewerRequested<T extends { readonly reviewRequestLogins: ReadonlyA
 const CAPABILITIES: PullRequestCapabilities = {
   diff: true,
   comment: true,
+  attachments: true,
   actions: [...definition.changeRequestActions],
   mergeMethods: ["merge", "squash", "rebase"],
   deleteBranch: true,
@@ -94,9 +96,13 @@ const UNAVAILABLE_REQUIREMENT = {
  * cannot do on their own pull request: GitHub shows an outside contributor the reviewer control
  * and refuses the request behind it.
  */
-export function gitHubViewerPermissions(access: GitHubViewerAccess): PullRequestViewerPermissions {
+export function gitHubViewerPermissions(
+  access: GitHubViewerAccess,
+  host = "github.com",
+): PullRequestViewerPermissions {
   return {
     ...(access.canWrite ? { stackRebase: true } : {}),
+    uploadAttachment: access.canWrite && isGitHubUploadHost(host),
     actions: [
       ...(access.canDeleteBranch === true ? (["delete-branch"] as const) : []),
       // Keep disabling available if the repository has since turned auto-merge off.
@@ -631,10 +637,13 @@ export const make = Effect.gen(function* () {
           ],
           mergeCapabilities: pullRequest.viewerAccess.mergeCapabilities,
           viewerPermissions: {
-            ...gitHubViewerPermissions({
-              ...pullRequest.viewerAccess,
-              canUpdateBranch: pullRequest.comparison?.viewerCanUpdate === true,
-            }),
+            ...gitHubViewerPermissions(
+              {
+                ...pullRequest.viewerAccess,
+                canUpdateBranch: pullRequest.comparison?.viewerCanUpdate === true,
+              },
+              input.host,
+            ),
             maintainerEdits: pullRequest.canEditMaintainerEdits,
           },
           baseComparison:
@@ -752,7 +761,7 @@ export const make = Effect.gen(function* () {
     getViewerPermissions: (input) => {
       const lightAccess = cli.getViewerAccess({ ...input, allowReserve: true }).pipe(
         Effect.map((access) => ({
-          ...gitHubViewerPermissions(access),
+          ...gitHubViewerPermissions(access, input.host),
           headSha: access.headSha,
           ...(input.threadId === undefined ? {} : { threadVerified: true }),
         })),
@@ -763,11 +772,14 @@ export const make = Effect.gen(function* () {
       return cli.getPullRequestDetail(input).pipe(
         Effect.provideService(SourceControlRateLimit.Interactive, true),
         Effect.map((pullRequest) => ({
-          ...gitHubViewerPermissions({
-            ...pullRequest.viewerAccess,
-            canUpdateBranch:
-              pullRequest.state === "open" && pullRequest.comparison?.viewerCanUpdate === true,
-          }),
+          ...gitHubViewerPermissions(
+            {
+              ...pullRequest.viewerAccess,
+              canUpdateBranch:
+                pullRequest.state === "open" && pullRequest.comparison?.viewerCanUpdate === true,
+            },
+            input.host,
+          ),
           headSha: pullRequest.headSha,
         })),
         Effect.catchIf(

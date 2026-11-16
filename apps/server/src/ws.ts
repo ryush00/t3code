@@ -95,7 +95,7 @@ import { ProviderUploadFeedbackError } from "@t3tools/contracts/provider";
 import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import { ProviderSetupError } from "@t3tools/contracts/providerSetup";
 import type { UsageLimitSourceSnapshot } from "@t3tools/contracts/providerUsageLimits";
-import type { PullRequestRef } from "@t3tools/contracts/pullRequest";
+import { type PullRequestRef, PullRequestOperationError } from "@t3tools/contracts/pullRequest";
 import {
   RelayClientInstallFailedError,
   type RelayClientInstallProgressEvent,
@@ -294,7 +294,11 @@ import {
   createDeterministicAttachmentId,
 } from "./attachmentStore.ts";
 import { parseBase64DataUrl } from "./imageMime.ts";
-import { deletePendingAttachment, issueAttachmentUploadUrl } from "./assets/AttachmentUpload.ts";
+import {
+  deletePendingAttachment,
+  issueAttachmentUploadUrl,
+  resolvePendingAttachmentPath,
+} from "./assets/AttachmentUpload.ts";
 import * as PortScanner from "./preview/PortScanner.ts";
 import * as WorkspaceEntries from "./workspace/WorkspaceEntries.ts";
 import * as WorkspaceFolders from "./workspace/WorkspaceFolders.ts";
@@ -4607,6 +4611,43 @@ const layerWsRpc = (
             withPullRequestViewer(input, pullRequests.labelCandidates(input)),
           [WS_METHODS.pullRequestsSetLabels]: (input) =>
             withPullRequestViewer(input, pullRequests.setLabels(input)),
+          [WS_METHODS.pullRequestsUploadAttachment]: (input) =>
+            resolvePendingAttachmentPath(input.attachmentId).pipe(
+              Effect.flatMap((filePath) => {
+                if (!filePath) {
+                  return Effect.fail(
+                    new PullRequestOperationError({
+                      operation: "uploadAttachment",
+                      detail:
+                        "The uploaded file expired before it could be sent to the host. Try attaching it again.",
+                    }),
+                  );
+                }
+                const run = pullRequests.uploadAttachment({
+                  projectId: input.projectId,
+                  repository: input.repository,
+                  host: input.host,
+                  number: input.number,
+                  filePath,
+                  fileName: input.fileName,
+                  mimeType: input.mimeType,
+                  alt: input.alt,
+                });
+                const scoped =
+                  input.repository !== undefined && input.number !== undefined
+                    ? withPullRequestViewer(
+                        {
+                          projectId: input.projectId,
+                          repository: input.repository,
+                          ...(input.host === undefined ? {} : { host: input.host }),
+                          number: input.number,
+                        },
+                        run,
+                      )
+                    : run;
+                return scoped.pipe(Effect.tap(() => deletePendingAttachment(input.attachmentId)));
+              }),
+            ),
           [WS_METHODS.sourceControlLookupRepository]: (input) =>
             sourceControlRepositories.lookupRepository(input),
           [WS_METHODS.sourceControlCloneRepository]: (input) =>
