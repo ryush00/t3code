@@ -26,6 +26,7 @@ import {
   deletePendingAttachment,
   FreeDiskBytes,
   issueAttachmentUploadUrl,
+  resolvePendingAttachmentPath,
   storeAttachmentUpload,
   validateAttachmentUploadToken,
 } from "./AttachmentUpload.ts";
@@ -292,4 +293,29 @@ describe("AttachmentUpload", () => {
       Effect.provide(layerTest),
     );
   });
+
+  it.effect(
+    "stores binary pull-request uploads without text extraction and resolves their pending path",
+    () =>
+      Effect.gen(function* () {
+        const fileSystem = yield* FileSystem.FileSystem;
+        const bytes = new Uint8Array([0x00, 0x00, 0x00, 0x18, 0x66, 0x74, 0x79, 0x70]);
+        const issued = yield* issueAttachmentUploadUrl({
+          type: "pull-request",
+          name: "clip.mp4",
+          mimeType: "video/mp4",
+          sizeBytes: bytes.byteLength,
+        });
+        const token = issued.relativeUrl.slice(`${ATTACHMENT_UPLOAD_ROUTE_PREFIX}/`.length);
+        const claims = yield* validateAttachmentUploadToken(token);
+        if (!claims) throw new Error("Expected valid pull-request upload claims.");
+        expect(claims.type).toBe("pull-request");
+        expect(yield* storeAttachmentUpload(claims, Stream.make(bytes))).toEqual({ ok: true });
+        const resolvedPath = yield* resolvePendingAttachmentPath(issued.attachmentId);
+        expect(resolvedPath).not.toBeNull();
+        expect(yield* fileSystem.readFile(resolvedPath!)).toEqual(Buffer.from(bytes));
+        yield* deletePendingAttachment(issued.attachmentId);
+        expect(yield* resolvePendingAttachmentPath(issued.attachmentId)).toBeNull();
+      }).pipe(Effect.provide(layerTest)),
+  );
 });

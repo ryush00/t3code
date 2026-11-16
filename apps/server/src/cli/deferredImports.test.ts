@@ -49,6 +49,8 @@ const layer = Layer.mergeAll(
 for (const args of [
   ["--version"],
   ["--help"],
+  ["pr", "--help"],
+  ["pr", "attach", "--help"],
   ["project", "--help"],
   ["thread", "--help"],
   ["thread", "start", "--help"],
