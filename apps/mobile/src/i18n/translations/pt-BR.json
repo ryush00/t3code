@@ -13984,5 +13984,6 @@
   "5a6ecd53c23f1ef1": [["address"], " · pareado diretamente"],
   "d26940b4c84bc412": "Não foi possível parear diretamente",
   "cf60d69dc03bf548": "Esta rota foi alterada ou removida durante o pareamento.",
-  "20102b1884591f73": "Nenhum agente ainda"
+  "20102b1884591f73": "Nenhum agente ainda",
+  "1e4248d235c665e5": "Os totais do Antigravity deixam de fora chamadas de subagentes registradas apenas nas transcrições."
 }
