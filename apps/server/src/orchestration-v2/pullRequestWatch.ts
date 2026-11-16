@@ -185,10 +185,13 @@ export function evaluatePullRequestWatch(
   // What passed before a hold is not news on the first read, or when an older version told of it.
   let passedEarlier = watch.headSha === null && held.length > 0;
   const failedBefore = failedChecks;
-  // A new run URL under a failing name is a rerun that failed again between reads.
+  // A new run under a failing name is a rerun that failed again between reads. A run is its
+  // URL, or the host's run ID where the URL stays the same across reruns.
   const toldRuns = failedRuns;
-  const runOf = (check: PullRequestCheck) =>
-    check.url === null ? null : JSON.stringify([check.name, check.url]);
+  const runOf = (check: PullRequestCheck) => {
+    const run = check.runId ?? check.url;
+    return run === null ? null : JSON.stringify([check.name, run]);
+  };
   const newlyFailed = failed.filter((check) => {
     const run = runOf(check);
     return (
