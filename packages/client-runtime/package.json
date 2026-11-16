@@ -242,6 +242,7 @@
     "./issue-links": "./src/issueLinks.ts",
     "./issue-selection": "./src/issueSelection.ts",
     "./pull-request-selection": "./src/pullRequestSelection.ts",
+    "./pull-request-attachments": "./src/pullRequestAttachments.ts",
     "./provider-clients": "./src/providerClients.ts",
     "./provider-instance-ids": "./src/providerInstanceIds.ts",
     "./pull-request-references": "./src/pullRequestReferences.ts",

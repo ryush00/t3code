@@ -13008,5 +13008,13 @@
   "af82430ae1f4707a": "Benachrichtigen, wenn eine Maschine beitreten möchte. Wenn du die Benachrichtigung schließt oder die Anfrage ablehnst, erhältst du 24 Stunden lang keine neuen Benachrichtigungen.",
   "01a419e11bbdf6df": "Maschine hinzufügen",
   "db97f5806fa2df30": "Gemeldeter Name",
-  "1e4248d235c665e5": "Antigravity-Summen lassen Subagent-Aufrufe aus, die nur in Transkripten erfasst sind."
+  "1e4248d235c665e5": "Antigravity-Summen lassen Subagent-Aufrufe aus, die nur in Transkripten erfasst sind.",
+  "efddc3e02a35bca2": ["'", ["name"], "' ist leer."],
+  "b161cd4c37942d36": ["'", ["name"], "' wird von GitHub nicht unterstützt. Hänge PNG-, JPEG-, GIF-, WebP-, SVG-, MP4-, MOV- oder WebM-Dateien an."],
+  "150c59747cd2f473": "Datei konnte nicht angehängt werden",
+  "12aa207e000c1db5": "Warte, bis die Datei-Uploads abgeschlossen sind, bevor du absendest.",
+  "eab63091b361d29e": "Dateien an Markdown anhängen",
+  "0aee08e67710bcda": "Datei wird hochgeladen…",
+  "205d85cace37378e": [["count"], " Dateien werden hochgeladen…"],
+  "17b77a74e2e599a1": "Dateien anhängen, einfügen oder ablegen"
 }
