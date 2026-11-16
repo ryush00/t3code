@@ -13738,5 +13738,6 @@
     ]
   ],
   "172bd168010e1783": "Kein Sprachmodell passt.",
-  "15cf1e5f6faf65ee": "Keine Stimme passt."
+  "15cf1e5f6faf65ee": "Keine Stimme passt.",
+  "1e4248d235c665e5": "Antigravity-Summen lassen Subagent-Aufrufe aus, die nur in Transkripten erfasst sind."
 }
