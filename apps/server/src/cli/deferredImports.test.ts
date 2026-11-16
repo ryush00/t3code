@@ -40,7 +40,14 @@ const [NodeServices, NetService, Effect, Layer, FetchHttpClient, { Command }, { 
   ]);
 
 const layer = Layer.mergeAll(NodeServices.layer, NetService.layer, FetchHttpClient.layer);
-for (const args of [["--version"], ["--help"], ["project", "--help"], ["thread", "--help"]]) {
+for (const args of [
+  ["--version"],
+  ["--help"],
+  ["pr", "--help"],
+  ["pr", "attach", "--help"],
+  ["project", "--help"],
+  ["thread", "--help"],
+]) {
   await Effect.runPromise(
     Command.runWith(cli, { version: "0.0.0" })(args).pipe(Effect.provide(layer)),
   );
