@@ -13847,5 +13847,18 @@
   "d26940b4c84bc412": "Det gick inte att parkoppla direkt",
   "cf60d69dc03bf548": "Den här rutten ändrades eller togs bort under parkopplingen.",
   "20102b1884591f73": "Inga agenter än",
-  "1e4248d235c665e5": "Antigravitys summor utelämnar subagentanrop som bara finns i transkript."
+  "1e4248d235c665e5": "Antigravitys summor utelämnar subagentanrop som bara finns i transkript.",
+  "1e4248d235c665e5": "Antigravitys summor utelämnar subagentanrop som bara finns i transkript.",
+  "1e4248d235c665e5": "Antigravitys summor utelämnar subagentanrop som bara finns i transkript.",
+  "efddc3e02a35bca2": ["'", ["name"], "' är tom."],
+  "b161cd4c37942d36": [
+    "'",
+    ["name"],
+    "' stöds inte på GitHub. Bifoga PNG-, JPEG-, GIF-, WebP-, SVG-, MP4-, MOV- eller WebM-filer."
+  ],
+  "205d85cace37378e": ["Laddar upp ", ["count"], " filer…"],
+  "0aee08e67710bcda": "Laddar upp fil…",
+  "ecdd1c37345b5114": "Bifoga fil",
+  "4fd2cf228067c2f3": "Det gick inte att öppna bildbiblioteket",
+  "cb6ab777b41cbc85": "Det gick inte att öppna filväljaren"
 }

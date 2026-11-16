@@ -23018,5 +23018,19 @@
   "1108860eb12b1a2c": "Öppna panelerna för subagenter, pull requests och ändringar proaktivt",
   "5343a6d5a58c9fee": "Öppna aktiva subagenter och länkade pull requests först. Annars öppnas Ändringar för redigeringar av minst 3 filer eller 50 rader.",
   "03f05e395eb0ecad": "proaktiv öppna automatiskt subagenter agenter diff pull request pr högerpanel agent slutförd",
-  "1e4248d235c665e5": "Antigravitys summor utelämnar subagentanrop som bara finns i transkript."
+  "1e4248d235c665e5": "Antigravitys summor utelämnar subagentanrop som bara finns i transkript.",
+  "1e4248d235c665e5": "Antigravitys summor utelämnar subagentanrop som bara finns i transkript.",
+  "1e4248d235c665e5": "Antigravitys summor utelämnar subagentanrop som bara finns i transkript.",
+  "efddc3e02a35bca2": ["'", ["name"], "' är tom."],
+  "b161cd4c37942d36": [
+    "'",
+    ["name"],
+    "' stöds inte på GitHub. Bifoga PNG-, JPEG-, GIF-, WebP-, SVG-, MP4-, MOV- eller WebM-filer."
+  ],
+  "150c59747cd2f473": "Det gick inte att bifoga filen",
+  "12aa207e000c1db5": "Vänta tills filuppladdningarna är klara innan du skickar.",
+  "eab63091b361d29e": "Bifoga filer i Markdown",
+  "0aee08e67710bcda": "Laddar upp fil…",
+  "205d85cace37378e": ["Laddar upp ", ["count"], " filer…"],
+  "17b77a74e2e599a1": "Bifoga, klistra in eller släpp filer"
 }

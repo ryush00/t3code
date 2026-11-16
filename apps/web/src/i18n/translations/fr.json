@@ -23284,5 +23284,19 @@
   "1108860eb12b1a2c": "Ouvrir proactivement les panneaux des sous-agents, des pull requests et des modifications",
   "5343a6d5a58c9fee": "Ouvre d’abord les sous-agents actifs et les pull requests associées. Sinon, ouvre Modifications pour des changements touchant au moins 3 fichiers ou 50 lignes.",
   "03f05e395eb0ecad": "proactif ouvrir automatiquement sous-agents agents diff pull request pr panneau de droite agent fin",
-  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions."
+  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions.",
+  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions.",
+  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions.",
+  "efddc3e02a35bca2": ["'", ["name"], "' est vide."],
+  "b161cd4c37942d36": [
+    "'",
+    ["name"],
+    "' n'est pas pris en charge par GitHub. Joignez des fichiers PNG, JPEG, GIF, WebP, SVG, MP4, MOV ou WebM."
+  ],
+  "150c59747cd2f473": "Impossible de joindre le fichier",
+  "12aa207e000c1db5": "Attendez la fin de l'envoi des fichiers avant de soumettre.",
+  "eab63091b361d29e": "Joindre des fichiers au Markdown",
+  "0aee08e67710bcda": "Envoi du fichier…",
+  "205d85cace37378e": ["Envoi de ", ["count"], " fichiers…"],
+  "17b77a74e2e599a1": "Joignez, collez ou déposez des fichiers"
 }
