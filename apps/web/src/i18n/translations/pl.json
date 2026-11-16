@@ -3239,10 +3239,7 @@
     {
       "t": "span",
       "i": 2,
-      "c": [
-        " ",
-        "na komputerze, który otworzył tę stronę"
-      ]
+      "c": [" ", "na komputerze, który otworzył tę stronę"]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3254,10 +3251,7 @@
     {
       "t": "span",
       "i": 2,
-      "c": [
-        " ",
-        "· dostęp otrzymuje każdy, kto go uruchamia"
-      ]
+      "c": [" ", "· dostęp otrzymuje każdy, kto go uruchamia"]
     }
   ],
   "c54cc9c75db9dc58": "Zatwierdzaj tylko logowanie, które właśnie rozpocząłeś.",
@@ -13290,5 +13284,13 @@
   "028a5f6cf861a4da": "Zmień w zwykły wątek",
   "ebf7cdb4da8f6c59": "Na tej maszynie nie ma dostępnego projektu.",
   "38785e57e9d383b9": "Dodaj projekt i przenieś",
-  "1e4248d235c665e5": "Sumy Antigravity pomijają wywołania subagentów zapisane wyłącznie w transkryptach."
+  "1e4248d235c665e5": "Sumy Antigravity pomijają wywołania subagentów zapisane wyłącznie w transkryptach.",
+  "c810e443033ac25a": "Plik ''{name}'' jest pusty.",
+  "7ce0e7e30613750d": "Plik ''{name}'' nie jest obsługiwany w GitHub. Załącz pliki PNG, JPEG, GIF, WebP, SVG, MP4, MOV lub WebM.",
+  "ad812820e9534a02": "Nie udało się załączyć pliku",
+  "3ec659fc18180be1": "Poczekaj na zakończenie przesyłania plików przed wysłaniem.",
+  "260daba0a57e3da5": "Załącz pliki do Markdown",
+  "167ee73b0ebb4806": "Przesyłanie pliku…",
+  "9aa2077538cb3443": "Przesyłanie {count} plików…",
+  "90746fd5e4c1daf5": "Załącz, wklej lub upuść pliki"
 }

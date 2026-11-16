@@ -5868,5 +5868,12 @@
   "38785e57e9d383b9": "Dodaj projekt i przenieś",
   "ebf7cdb4da8f6c59": "Na tej maszynie nie ma dostępnego projektu.",
   "a0e0e2640219f1b0": "Wybierz projekt",
-  "1e4248d235c665e5": "Sumy Antigravity pomijają wywołania subagentów zapisane wyłącznie w transkryptach."
+  "1e4248d235c665e5": "Sumy Antigravity pomijają wywołania subagentów zapisane wyłącznie w transkryptach.",
+  "c810e443033ac25a": "Plik ''{name}'' jest pusty.",
+  "7ce0e7e30613750d": "Plik ''{name}'' nie jest obsługiwany w GitHub. Załącz pliki PNG, JPEG, GIF, WebP, SVG, MP4, MOV lub WebM.",
+  "9aa2077538cb3443": "Przesyłanie {count} plików…",
+  "167ee73b0ebb4806": "Przesyłanie pliku…",
+  "5f31c62bdf26a7be": "Załącz plik",
+  "48223896dc3bab24": "Nie udało się otworzyć biblioteki zdjęć",
+  "d1aa0d093eca5e03": "Nie udało się otworzyć okna wyboru plików"
 }
