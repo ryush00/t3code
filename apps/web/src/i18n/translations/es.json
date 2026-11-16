@@ -23026,5 +23026,17 @@
   "466fedece1f482ae": "Modelo",
   "b04d07a7e53f477b": "El modelo de OpenRouter que transcribe tu dictado.",
   "e7099a2abf7a2773": "tts texto a voz hablar leer en voz alta voz reproducción Grok OpenRouter ElevenLabs",
-  "1e4248d235c665e5": "Los totales de Antigravity omiten las llamadas a subagentes registradas solo en las transcripciones."
+  "1e4248d235c665e5": "Los totales de Antigravity omiten las llamadas a subagentes registradas solo en las transcripciones.",
+  "efddc3e02a35bca2": ["'", ["name"], "' está vacío."],
+  "b161cd4c37942d36": [
+    "GitHub no admite '",
+    ["name"],
+    "'. Adjunta archivos PNG, JPEG, GIF, WebP, SVG, MP4, MOV o WebM."
+  ],
+  "150c59747cd2f473": "No se pudo adjuntar el archivo",
+  "12aa207e000c1db5": "Espera a que terminen de subirse los archivos antes de enviar.",
+  "eab63091b361d29e": "Adjuntar archivos al Markdown",
+  "0aee08e67710bcda": "Subiendo archivo…",
+  "205d85cace37378e": ["Subiendo ", ["count"], " archivos…"],
+  "17b77a74e2e599a1": "Adjunta, pega o suelta archivos"
 }

@@ -13689,5 +13689,16 @@
   ],
   "172bd168010e1783": "Nenhum modelo de voz corresponde.",
   "15cf1e5f6faf65ee": "Nenhuma voz corresponde.",
-  "1e4248d235c665e5": "Os totais do Antigravity deixam de fora chamadas de subagentes registradas apenas nas transcrições."
+  "1e4248d235c665e5": "Os totais do Antigravity deixam de fora chamadas de subagentes registradas apenas nas transcrições.",
+  "efddc3e02a35bca2": ["'", ["name"], "' está vazio."],
+  "b161cd4c37942d36": [
+    "O GitHub não aceita '",
+    ["name"],
+    "'. Anexe arquivos PNG, JPEG, GIF, WebP, SVG, MP4, MOV ou WebM."
+  ],
+  "205d85cace37378e": ["Enviando ", ["count"], " arquivos…"],
+  "0aee08e67710bcda": "Enviando arquivo…",
+  "ecdd1c37345b5114": "Anexar arquivo",
+  "4fd2cf228067c2f3": "Não foi possível abrir a fototeca",
+  "cb6ab777b41cbc85": "Não foi possível abrir o seletor de arquivos"
 }

@@ -21468,5 +21468,17 @@
   "466fedece1f482ae": "模型",
   "b04d07a7e53f477b": "用于转写你的听写内容的 OpenRouter 模型。",
   "e7099a2abf7a2773": "tts 文字转语音 朗读 语音 播放 Grok OpenRouter ElevenLabs",
-  "1e4248d235c665e5": "Antigravity 总计未包含仅记录在对话记录中的子代理调用。"
+  "1e4248d235c665e5": "Antigravity 总计未包含仅记录在对话记录中的子代理调用。",
+  "efddc3e02a35bca2": ["'", ["name"], "' 为空。"],
+  "b161cd4c37942d36": [
+    "GitHub 不支持 '",
+    ["name"],
+    "'。请附加 PNG、JPEG、GIF、WebP、SVG、MP4、MOV 或 WebM 文件。"
+  ],
+  "150c59747cd2f473": "无法附加文件",
+  "12aa207e000c1db5": "请等待文件上传完成后再提交。",
+  "eab63091b361d29e": "向 Markdown 附加文件",
+  "0aee08e67710bcda": "正在上传文件…",
+  "205d85cace37378e": ["正在上传 ", ["count"], " 个文件…"],
+  "17b77a74e2e599a1": "附加、粘贴或拖放文件"
 }

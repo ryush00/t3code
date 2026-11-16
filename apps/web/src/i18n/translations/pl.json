@@ -24667,5 +24667,17 @@
   "466fedece1f482ae": "Model",
   "b04d07a7e53f477b": "Model OpenRouter, który transkrybuje Twoje dyktowanie.",
   "e7099a2abf7a2773": "tts text to speech synteza mowy czytanie na głos czytaj mów głos odtwarzanie Grok OpenRouter ElevenLabs",
-  "1e4248d235c665e5": "Sumy Antigravity pomijają wywołania subagentów zapisane wyłącznie w transkryptach."
+  "1e4248d235c665e5": "Sumy Antigravity pomijają wywołania subagentów zapisane wyłącznie w transkryptach.",
+  "efddc3e02a35bca2": ["Plik '", ["name"], "' jest pusty."],
+  "b161cd4c37942d36": [
+    "Plik '",
+    ["name"],
+    "' nie jest obsługiwany w GitHub. Załącz pliki PNG, JPEG, GIF, WebP, SVG, MP4, MOV lub WebM."
+  ],
+  "150c59747cd2f473": "Nie udało się załączyć pliku",
+  "12aa207e000c1db5": "Poczekaj na zakończenie przesyłania plików przed wysłaniem.",
+  "eab63091b361d29e": "Załącz pliki do Markdown",
+  "0aee08e67710bcda": "Przesyłanie pliku…",
+  "205d85cace37378e": ["Przesyłanie ", ["count"], " plików…"],
+  "17b77a74e2e599a1": "Załącz, wklej lub upuść pliki"
 }

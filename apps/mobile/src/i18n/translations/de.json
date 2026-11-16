@@ -13739,5 +13739,16 @@
   ],
   "172bd168010e1783": "Kein Sprachmodell passt.",
   "15cf1e5f6faf65ee": "Keine Stimme passt.",
-  "1e4248d235c665e5": "Antigravity-Summen lassen Subagent-Aufrufe aus, die nur in Transkripten erfasst sind."
+  "1e4248d235c665e5": "Antigravity-Summen lassen Subagent-Aufrufe aus, die nur in Transkripten erfasst sind.",
+  "efddc3e02a35bca2": ["'", ["name"], "' ist leer."],
+  "b161cd4c37942d36": [
+    "'",
+    ["name"],
+    "' wird von GitHub nicht unterstützt. Hänge PNG-, JPEG-, GIF-, WebP-, SVG-, MP4-, MOV- oder WebM-Dateien an."
+  ],
+  "205d85cace37378e": [["count"], " Dateien werden hochgeladen…"],
+  "0aee08e67710bcda": "Datei wird hochgeladen…",
+  "ecdd1c37345b5114": "Datei anhängen",
+  "4fd2cf228067c2f3": "Fotomediathek konnte nicht geöffnet werden",
+  "cb6ab777b41cbc85": "Dateiauswahl konnte nicht geöffnet werden"
 }

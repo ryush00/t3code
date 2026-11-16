@@ -22875,5 +22875,17 @@
   "466fedece1f482ae": "Modell",
   "b04d07a7e53f477b": "OpenRouter-modellen som transkriberar din diktering.",
   "e7099a2abf7a2773": "tts text till tal uppläsning läs upp röst uppspelning Grok OpenRouter ElevenLabs",
-  "1e4248d235c665e5": "Antigravitys summor utelämnar subagentanrop som bara finns i transkript."
+  "1e4248d235c665e5": "Antigravitys summor utelämnar subagentanrop som bara finns i transkript.",
+  "efddc3e02a35bca2": ["'", ["name"], "' är tom."],
+  "b161cd4c37942d36": [
+    "'",
+    ["name"],
+    "' stöds inte på GitHub. Bifoga PNG-, JPEG-, GIF-, WebP-, SVG-, MP4-, MOV- eller WebM-filer."
+  ],
+  "150c59747cd2f473": "Det gick inte att bifoga filen",
+  "12aa207e000c1db5": "Vänta tills filuppladdningarna är klara innan du skickar.",
+  "eab63091b361d29e": "Bifoga filer i Markdown",
+  "0aee08e67710bcda": "Laddar upp fil…",
+  "205d85cace37378e": ["Laddar upp ", ["count"], " filer…"],
+  "17b77a74e2e599a1": "Bifoga, klistra in eller släpp filer"
 }
