@@ -22873,5 +22873,6 @@
         "other": "pull request"
       }
     ]
-  ]
+  ],
+  "1e4248d235c665e5": "Los totales de Antigravity omiten las llamadas a subagentes registradas solo en las transcripciones."
 }
