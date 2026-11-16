@@ -27,6 +27,8 @@ const antigravityResumeThoughtLevel = process.env.T3_ACP_RESUME_THOUGHT_LEVEL;
 // Google-account agy can answer a reopened session without its model list.
 const loadOmitsConfigOptions = process.env.T3_ACP_LOAD_OMITS_CONFIG_OPTIONS === "1";
 let resumesOmittingConfigOptions = Number(process.env.T3_ACP_RESUMES_OMITTING_CONFIG_OPTIONS ?? 0);
+// A session resumed without its model list also refuses a model it was not asked to list.
+let modelListWithheld = false;
 // GitHub Copilot CLI advertises URL-shaped session mode ids.
 const copilotModesProfile = process.env.T3_ACP_COPILOT_MODES === "1";
 const copilotModeId = (name: string) =>
@@ -654,6 +656,7 @@ const program = Effect.gen(function* () {
       }
       const omitConfigOptions = resumesOmittingConfigOptions > 0;
       if (omitConfigOptions) resumesOmittingConfigOptions -= 1;
+      modelListWithheld = omitConfigOptions;
       return {
         modes: modeState(),
         models: modelState(),
@@ -869,6 +872,15 @@ const program = Effect.gen(function* () {
         yield* Effect.sleep(100);
       }
       if (failSetModeConfigOption && request.configId === "mode") {
+        return yield* AcpError.AcpRequestError.invalidParams(
+          "Mock invalid params for session/set_config_option",
+          {
+            method: "session/set_config_option",
+            params: request,
+          },
+        );
+      }
+      if (modelListWithheld && request.configId === "model") {
         return yield* AcpError.AcpRequestError.invalidParams(
           "Mock invalid params for session/set_config_option",
           {
