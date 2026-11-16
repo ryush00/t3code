@@ -14108,5 +14108,6 @@
       "plural",
       { "one": [["count"], " en ejecución"], "other": [["count"], " en ejecución"] }
     ]
-  ]
+  ],
+  "1e4248d235c665e5": "Los totales de Antigravity omiten las llamadas a subagentes registradas solo en las transcripciones."
 }

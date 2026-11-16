@@ -14138,5 +14138,6 @@
   ],
   "7a101aceb8045610": [
     ["count", "plural", { "one": [["count"], " läuft"], "other": [["count"], " laufen"] }]
-  ]
+  ],
+  "1e4248d235c665e5": "Antigravity-Summen lassen Subagent-Aufrufe aus, die nur in Transkripten erfasst sind."
 }

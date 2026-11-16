@@ -13881,5 +13881,6 @@
   ],
   "7a101aceb8045610": [
     ["count", "plural", { "one": [["count"], " running"], "other": [["count"], " running"] }]
-  ]
+  ],
+  "1e4248d235c665e5": "Antigravity totals leave out subagent calls recorded only in transcripts."
 }

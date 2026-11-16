@@ -13946,5 +13946,6 @@
   ],
   "7a101aceb8045610": [
     ["count", "plural", { "one": [["count"], " körs"], "other": [["count"], " körs"] }]
-  ]
+  ],
+  "1e4248d235c665e5": "Antigravitys summor utelämnar subagentanrop som bara finns i transkript."
 }
