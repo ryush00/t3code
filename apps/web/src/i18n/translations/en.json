@@ -3240,7 +3240,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "on the computer that opened this page"]
+      "c": [
+        " ",
+        "on the computer that opened this page"
+      ]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3252,7 +3255,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "· whoever runs it gets this access"]
+      "c": [
+        " ",
+        "· whoever runs it gets this access"
+      ]
     }
   ],
   "c54cc9c75db9dc58": "Only approve a sign-in you just started.",
@@ -13283,5 +13289,6 @@
   "c9df28d0ed60a48e": "Could not make it a normal thread",
   "028a5f6cf861a4da": "Make it a normal thread",
   "ebf7cdb4da8f6c59": "No project is available on this machine.",
-  "38785e57e9d383b9": "Add project and move"
+  "38785e57e9d383b9": "Add project and move",
+  "1e4248d235c665e5": "Antigravity totals leave out subagent calls recorded only in transcripts."
 }

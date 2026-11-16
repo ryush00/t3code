@@ -5859,5 +5859,6 @@
   "5aa50c97d1573919": "Impossible de lancer le clonage.",
   "38785e57e9d383b9": "Ajouter le projet et déplacer",
   "ebf7cdb4da8f6c59": "Aucun projet n’est disponible sur cette machine.",
-  "a0e0e2640219f1b0": "Choisir un projet"
+  "a0e0e2640219f1b0": "Choisir un projet",
+  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions."
 }

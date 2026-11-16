@@ -3240,7 +3240,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "på datorn som öppnade den här sidan"]
+      "c": [
+        " ",
+        "på datorn som öppnade den här sidan"
+      ]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3252,7 +3255,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "· den som kör den får den här åtkomsten"]
+      "c": [
+        " ",
+        "· den som kör den får den här åtkomsten"
+      ]
     }
   ],
   "c54cc9c75db9dc58": "Godkänn bara en inloggning som du själv precis har startat.",
@@ -13282,5 +13288,6 @@
   "c9df28d0ed60a48e": "Det gick inte att göra den till en vanlig tråd",
   "028a5f6cf861a4da": "Gör till vanlig tråd",
   "ebf7cdb4da8f6c59": "Det finns inget tillgängligt projekt på den här maskinen.",
-  "38785e57e9d383b9": "Lägg till projekt och flytta"
+  "38785e57e9d383b9": "Lägg till projekt och flytta",
+  "1e4248d235c665e5": "Antigravitys summor utelämnar subagentanrop som bara finns i transkript."
 }

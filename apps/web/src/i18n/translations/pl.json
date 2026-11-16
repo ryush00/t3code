@@ -3239,7 +3239,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "na komputerze, który otworzył tę stronę"]
+      "c": [
+        " ",
+        "na komputerze, który otworzył tę stronę"
+      ]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3251,7 +3254,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "· dostęp otrzymuje każdy, kto go uruchamia"]
+      "c": [
+        " ",
+        "· dostęp otrzymuje każdy, kto go uruchamia"
+      ]
     }
   ],
   "c54cc9c75db9dc58": "Zatwierdzaj tylko logowanie, które właśnie rozpocząłeś.",
@@ -13283,5 +13289,6 @@
   "c9df28d0ed60a48e": "Nie udało się zmienić go w zwykły wątek",
   "028a5f6cf861a4da": "Zmień w zwykły wątek",
   "ebf7cdb4da8f6c59": "Na tej maszynie nie ma dostępnego projektu.",
-  "38785e57e9d383b9": "Dodaj projekt i przenieś"
+  "38785e57e9d383b9": "Dodaj projekt i przenieś",
+  "1e4248d235c665e5": "Sumy Antigravity pomijają wywołania subagentów zapisane wyłącznie w transkryptach."
 }

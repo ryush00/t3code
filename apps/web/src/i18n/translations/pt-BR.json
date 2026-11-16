@@ -3240,7 +3240,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "no computador que abriu esta página"]
+      "c": [
+        " ",
+        "no computador que abriu esta página"
+      ]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3252,7 +3255,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "· quem executar recebe este acesso"]
+      "c": [
+        " ",
+        "· quem executar recebe este acesso"
+      ]
     }
   ],
   "c54cc9c75db9dc58": "Aprove apenas um login que você acabou de iniciar.",
@@ -13275,5 +13281,6 @@
   "c9df28d0ed60a48e": "Não foi possível torná-la uma conversa normal",
   "028a5f6cf861a4da": "Tornar uma conversa normal",
   "ebf7cdb4da8f6c59": "Não há projetos disponíveis nesta máquina.",
-  "38785e57e9d383b9": "Adicionar projeto e mover"
+  "38785e57e9d383b9": "Adicionar projeto e mover",
+  "1e4248d235c665e5": "Os totais do Antigravity deixam de fora chamadas de subagentes registradas apenas nas transcrições."
 }
