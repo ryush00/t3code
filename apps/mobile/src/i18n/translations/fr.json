@@ -5878,5 +5878,12 @@
   "47d674b1232b75b5": "{count, plural, =1 {Pull requests recherchées} other {Recherche de pull requests effectuée {count} fois}}",
   "bd9130b2a7ca2500": "{count, plural, =1 {Tentative de recherche de pull requests} other {{count} tentatives de recherche de pull requests}}",
   "f0dd2a6ab5be5bf0": "{status, select, inProgress {Recherche de pull requests} completed {Pull requests recherchées} failed {Échec de la recherche de pull requests} declined {Recherche de pull requests refusée} stopped {Recherche de pull requests arrêtée} other {Recherche de pull requests}}",
-  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions."
+  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions.",
+  "c810e443033ac25a": "''{name}'' est vide.",
+  "7ce0e7e30613750d": "''{name}'' n'est pas pris en charge par GitHub. Joignez des fichiers PNG, JPEG, GIF, WebP, SVG, MP4, MOV ou WebM.",
+  "9aa2077538cb3443": "Envoi de {count} fichiers…",
+  "167ee73b0ebb4806": "Envoi du fichier…",
+  "5f31c62bdf26a7be": "Joindre un fichier",
+  "48223896dc3bab24": "Impossible d'ouvrir la photothèque",
+  "d1aa0d093eca5e03": "Impossible d'ouvrir le sélecteur de fichiers"
 }
