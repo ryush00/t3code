@@ -23578,5 +23578,6 @@
     ["version"],
     "."
   ],
-  "280f5129804c69ed": [["label"], " (facultatif)"]
+  "280f5129804c69ed": [["label"], " (facultatif)"],
+  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions."
 }

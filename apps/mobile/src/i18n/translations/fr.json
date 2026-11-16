@@ -14155,5 +14155,6 @@
   ],
   "21b356f469c39669": "Non lu",
   "32f0cde520fa2f89": "Ouvrir l’automatisation",
-  "280f5129804c69ed": [["label"], " (facultatif)"]
+  "280f5129804c69ed": [["label"], " (facultatif)"],
+  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions."
 }
