@@ -23321,5 +23321,20 @@
   "39b83a62239554fc": "Réinitialiser le sens des barres de limite d’utilisation à la valeur par défaut",
   "1d28859f957f9a4b": "Utilisé",
   "4817dcff4ca87b3a": [["elapsed"], " % utilisé à ce stade"],
-  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions."
+  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions.",
+  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions.",
+  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions.",
+  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions.",
+  "efddc3e02a35bca2": ["'", ["name"], "' est vide."],
+  "b161cd4c37942d36": [
+    "'",
+    ["name"],
+    "' n'est pas pris en charge par GitHub. Joignez des fichiers PNG, JPEG, GIF, WebP, SVG, MP4, MOV ou WebM."
+  ],
+  "150c59747cd2f473": "Impossible de joindre le fichier",
+  "12aa207e000c1db5": "Attendez la fin de l'envoi des fichiers avant de soumettre.",
+  "eab63091b361d29e": "Joindre des fichiers au Markdown",
+  "0aee08e67710bcda": "Envoi du fichier…",
+  "205d85cace37378e": ["Envoi de ", ["count"], " fichiers…"],
+  "17b77a74e2e599a1": "Joignez, collez ou déposez des fichiers"
 }

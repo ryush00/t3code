@@ -13882,5 +13882,19 @@
   "7a101aceb8045610": [
     ["count", "plural", { "one": [["count"], " running"], "other": [["count"], " running"] }]
   ],
-  "1e4248d235c665e5": "Antigravity totals leave out subagent calls recorded only in transcripts."
+  "1e4248d235c665e5": "Antigravity totals leave out subagent calls recorded only in transcripts.",
+  "1e4248d235c665e5": "Antigravity totals leave out subagent calls recorded only in transcripts.",
+  "1e4248d235c665e5": "Antigravity totals leave out subagent calls recorded only in transcripts.",
+  "1e4248d235c665e5": "Antigravity totals leave out subagent calls recorded only in transcripts.",
+  "efddc3e02a35bca2": ["'", ["name"], "' is empty."],
+  "b161cd4c37942d36": [
+    "'",
+    ["name"],
+    "' is not supported on GitHub. Attach PNG, JPEG, GIF, WebP, SVG, MP4, MOV, or WebM files."
+  ],
+  "205d85cace37378e": ["Uploading ", ["count"], " files…"],
+  "0aee08e67710bcda": "Uploading file…",
+  "ecdd1c37345b5114": "Attach file",
+  "4fd2cf228067c2f3": "Could not open photo library",
+  "cb6ab777b41cbc85": "Could not open file picker"
 }
