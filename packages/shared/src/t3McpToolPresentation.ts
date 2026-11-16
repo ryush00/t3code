@@ -209,6 +209,11 @@ const T3_MCP_TOOL_DEFINITIONS = {
     "update-pr",
     "pull-request",
   ),
+  upload_pull_request_attachment: tool(
+    ["Upload", "Uploading", "Uploaded", "a pull request attachment"],
+    "attachment-prepare",
+    "pull-request",
+  ),
   pull_request_respond: tool(
     ["Respond", "Responding", "Responded", "on a pull request"],
     "respond-pr",

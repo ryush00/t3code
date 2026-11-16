@@ -70,6 +70,10 @@ describe("GitLabCredentials", () => {
     );
     return Effect.gen(function* () {
       expect(yield* token("gitlab.example.com")).toEqual(Option.some("aliased"));
+      const credentials = yield* GitLabCredentials.GitLabCredentials;
+      const upload = Option.getOrThrow(yield* credentials.getUploadAuth("gitlab.example.com"));
+      expect(upload.apiOrigin).toBe("https://gitlab.example.com");
+      expect(Redacted.value(upload.token)).toBe("aliased");
       expect(yield* token("attacker.example")).toEqual(Option.none());
     }).pipe(Effect.provide(layer));
   });
@@ -83,6 +87,8 @@ describe("GitLabCredentials", () => {
     return Effect.gen(function* () {
       expect(yield* token("attacker.example")).toEqual(Option.none());
       expect(yield* token("gitlab.example.com")).toEqual(Option.some("global"));
+      const credentials = yield* GitLabCredentials.GitLabCredentials;
+      expect(yield* credentials.getUploadAuth("attacker.example")).toEqual(Option.none());
     }).pipe(Effect.provide(layer));
   });
 
