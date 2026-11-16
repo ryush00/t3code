@@ -51,6 +51,8 @@ On web or desktop open **Diff** in the right panel. In the source picker choose 
 
 Use **Git actions** to commit, push and open a PR. In **Pull requests**, draft comments stay local until submitted. **Load new commits** before submitting or merging if the branch changed. On mobile choose **Work on PR** to start a worktree on that branch.
 
+When editing a description, commenting, or submitting a review on GitHub (`github.com` / `*.ghe.com`, write access; images up to 10 MB, MP4/MOV/WebM videos up to 100 MB) or GitLab (Reporter+, files up to 100 MB), paste, drop, or pick files directly into Markdown, or run `t3 pr attach <file...>` from a terminal.
+
 - Enable **Settings → Source control & issues → Review guides**, then **Guide → Write guide** for a Claude, Codex or Grok Build walkthrough. Use **Rewrite guide** after pushes.
 - To route PRs through another machine signed into the same account, enable **Settings → Environments → Pull request sharing** (**Pull request routing** on mobile) on both. Grant **Read and act** only to machines you control.
 
