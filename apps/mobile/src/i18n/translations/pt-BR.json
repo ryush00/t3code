@@ -5819,5 +5819,12 @@
   "f1fe5ff1f4c8bef4": "Toque e segure um item para arrastá-lo para outra linha, ou para Oculto para escondê-lo. Toque no título, Branch ou Ambiente para mudar como ele aparece.",
   "0d42104c6921fb4a": "Uma linha",
   "c799f2ecb8c6429a": "Quebrar em duas linhas",
-  "1e4248d235c665e5": "Os totais do Antigravity deixam de fora chamadas de subagentes registradas apenas nas transcrições."
+  "1e4248d235c665e5": "Os totais do Antigravity deixam de fora chamadas de subagentes registradas apenas nas transcrições.",
+  "c810e443033ac25a": "''{name}'' está vazio.",
+  "7ce0e7e30613750d": "O GitHub não aceita ''{name}''. Anexe arquivos PNG, JPEG, GIF, WebP, SVG, MP4, MOV ou WebM.",
+  "9aa2077538cb3443": "Enviando {count} arquivos…",
+  "167ee73b0ebb4806": "Enviando arquivo…",
+  "5f31c62bdf26a7be": "Anexar arquivo",
+  "48223896dc3bab24": "Não foi possível abrir a fototeca",
+  "d1aa0d093eca5e03": "Não foi possível abrir o seletor de arquivos"
 }

@@ -13240,5 +13240,13 @@
   "e4ed2fe1630d8098": "{item} jest nad {target}.",
   "b0fd34adb523d69c": "Upuszczono {item} na {target}.",
   "f8dbc1bf18416476": "{item} wrócił na swoje miejsce.",
-  "1e4248d235c665e5": "Sumy Antigravity pomijają wywołania subagentów zapisane wyłącznie w transkryptach."
+  "1e4248d235c665e5": "Sumy Antigravity pomijają wywołania subagentów zapisane wyłącznie w transkryptach.",
+  "c810e443033ac25a": "Plik ''{name}'' jest pusty.",
+  "7ce0e7e30613750d": "Plik ''{name}'' nie jest obsługiwany w GitHub. Załącz pliki PNG, JPEG, GIF, WebP, SVG, MP4, MOV lub WebM.",
+  "ad812820e9534a02": "Nie udało się załączyć pliku",
+  "3ec659fc18180be1": "Poczekaj na zakończenie przesyłania plików przed wysłaniem.",
+  "260daba0a57e3da5": "Załącz pliki do Markdown",
+  "167ee73b0ebb4806": "Przesyłanie pliku…",
+  "9aa2077538cb3443": "Przesyłanie {count} plików…",
+  "90746fd5e4c1daf5": "Załącz, wklej lub upuść pliki"
 }
