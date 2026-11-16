@@ -13593,5 +13593,16 @@
   "f505b62311ba6476": "Otros entornos",
   "3b4b7b3a42fdd919": ["Desfijar ", ["title"]],
   "d026e4c5624bd14c": ["Fijar ", ["title"]],
-  "1e4248d235c665e5": "Los totales de Antigravity omiten las llamadas a subagentes registradas solo en las transcripciones."
+  "1e4248d235c665e5": "Los totales de Antigravity omiten las llamadas a subagentes registradas solo en las transcripciones.",
+  "efddc3e02a35bca2": ["'", ["name"], "' está vacío."],
+  "b161cd4c37942d36": [
+    "GitHub no admite '",
+    ["name"],
+    "'. Adjunta archivos PNG, JPEG, GIF, WebP, SVG, MP4, MOV o WebM."
+  ],
+  "205d85cace37378e": ["Subiendo ", ["count"], " archivos…"],
+  "0aee08e67710bcda": "Subiendo archivo…",
+  "ecdd1c37345b5114": "Adjuntar archivo",
+  "4fd2cf228067c2f3": "No se pudo abrir la fototeca",
+  "cb6ab777b41cbc85": "No se pudo abrir el selector de archivos"
 }

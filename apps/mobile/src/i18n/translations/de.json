@@ -13631,5 +13631,16 @@
   "f505b62311ba6476": "Andere Umgebungen",
   "3b4b7b3a42fdd919": [["title"], " loslösen"],
   "d026e4c5624bd14c": [["title"], " anheften"],
-  "1e4248d235c665e5": "Antigravity-Summen lassen Subagent-Aufrufe aus, die nur in Transkripten erfasst sind."
+  "1e4248d235c665e5": "Antigravity-Summen lassen Subagent-Aufrufe aus, die nur in Transkripten erfasst sind.",
+  "efddc3e02a35bca2": ["'", ["name"], "' ist leer."],
+  "b161cd4c37942d36": [
+    "'",
+    ["name"],
+    "' wird von GitHub nicht unterstützt. Hänge PNG-, JPEG-, GIF-, WebP-, SVG-, MP4-, MOV- oder WebM-Dateien an."
+  ],
+  "205d85cace37378e": [["count"], " Dateien werden hochgeladen…"],
+  "0aee08e67710bcda": "Datei wird hochgeladen…",
+  "ecdd1c37345b5114": "Datei anhängen",
+  "4fd2cf228067c2f3": "Fotomediathek konnte nicht geöffnet werden",
+  "cb6ab777b41cbc85": "Dateiauswahl konnte nicht geöffnet werden"
 }
