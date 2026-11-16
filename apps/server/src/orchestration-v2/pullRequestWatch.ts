@@ -166,6 +166,7 @@ export function evaluatePullRequestWatch(
 
   // Hosts can return no checks on read failure; preserve prior state.
   let failedChecks = headMoved ? [] : watch.failedChecks;
+  let failedRuns = headMoved ? [] : watch.failedRuns;
   let passed = headMoved ? false : watch.passed;
   let passedChecks = headMoved ? [] : watch.passedChecks;
   let owedChecks = headMoved ? [] : (watch.owedChecks ?? []);
@@ -184,7 +185,17 @@ export function evaluatePullRequestWatch(
   // What passed before a hold is not news on the first read, or when an older version told of it.
   let passedEarlier = watch.headSha === null && held.length > 0;
   const failedBefore = failedChecks;
-  const newlyFailed = failed.filter((check) => !failedBefore.includes(check.name));
+  // A new run URL under a failing name is a rerun that failed again between reads.
+  const toldRuns = failedRuns;
+  const runOf = (check: PullRequestCheck) =>
+    check.url === null ? null : JSON.stringify([check.name, check.url]);
+  const newlyFailed = failed.filter((check) => {
+    const run = runOf(check);
+    return (
+      !failedBefore.includes(check.name) ||
+      (toldRuns !== undefined && run !== null && !toldRuns.includes(run))
+    );
+  });
   let toldFailed = false;
   if (checks.length > 0) {
     // A run awaiting approval waits on a person, like a review, so only running checks count.
@@ -199,6 +210,10 @@ export function evaluatePullRequestWatch(
       changes.push({ kind: "checks-failed", failed: newlyFailed });
     }
     failedChecks = failed.map((check) => check.name);
+    // Runs told stay told for the head: GitHub can show either event's failed run of one check.
+    failedRuns = [
+      ...new Set([...(toldRuns ?? []), ...failed.flatMap((check) => runOf(check) ?? [])]),
+    ];
 
     // Even the first read can find blocked CI. Runs on one head can appear in separate reads.
     const awaitingNow = new Set<string>();
@@ -420,6 +435,7 @@ export function evaluatePullRequestWatch(
       startedAt: watch.startedAt,
       headSha,
       failedChecks,
+      ...(failedRuns !== undefined && { failedRuns }),
       passed,
       passedChecks,
       owedChecks,
