@@ -361,17 +361,17 @@ export const applyAntigravityAcpModelSelection = Effect.fn("applyAntigravityAcpM
     });
     const explicit = Boolean(input.model) && input.model !== ANTIGRAVITY_DEFAULT_MODEL;
     if (resolved === undefined || (!explicit && resolved === current)) return current;
-    const listed = antigravityModelOptions(configOptions).map((option) => option.value);
-    const legacyFamily = listed.includes(resolved)
-      ? undefined
-      : legacyAntigravityFamily(listed, resolved);
-    if (legacyFamily !== undefined) {
+    const listedValues = antigravityModelOptions(configOptions).map((option) => option.value);
+    const listed = listedValues.includes(resolved);
+    const legacyFamily = listed ? undefined : legacyAntigravityFamily(listedValues, resolved);
+    // A live session's choices go stale when the account gains models; let the agent decide.
+    if (legacyFamily !== undefined || (explicit && !listed)) {
       yield* input.runtime
         .setConfigOption("model", resolved, { allowUnlistedValue: true })
         .pipe(Effect.mapError(input.mapError));
-      return legacyFamily;
+      return legacyFamily ?? resolved;
     }
-    if (!listed.includes(resolved)) {
+    if (!listed) {
       return yield* Effect.fail(
         input.mapError(
           EffectAcpErrors.AcpRequestError.invalidParams(
