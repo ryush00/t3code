@@ -22801,5 +22801,18 @@
   "3c308ae0ad70a2b1": "Right-click a thread to open it in its own window.",
   "d5955ff43dc976f4": "Thread pop-out windows",
   "0419a86dcbff1088": "beta popout pop out detach floating standalone thread window",
-  "1e4248d235c665e5": "Antigravity totals leave out subagent calls recorded only in transcripts."
+  "1e4248d235c665e5": "Antigravity totals leave out subagent calls recorded only in transcripts.",
+  "1e4248d235c665e5": "Antigravity totals leave out subagent calls recorded only in transcripts.",
+  "efddc3e02a35bca2": ["'", ["name"], "' is empty."],
+  "b161cd4c37942d36": [
+    "'",
+    ["name"],
+    "' is not supported on GitHub. Attach PNG, JPEG, GIF, WebP, SVG, MP4, MOV, or WebM files."
+  ],
+  "150c59747cd2f473": "Could not attach file",
+  "12aa207e000c1db5": "Wait for file uploads to finish before submitting.",
+  "eab63091b361d29e": "Attach files to Markdown",
+  "0aee08e67710bcda": "Uploading file…",
+  "205d85cace37378e": ["Uploading ", ["count"], " files…"],
+  "17b77a74e2e599a1": "Attach, paste, or drop files"
 }

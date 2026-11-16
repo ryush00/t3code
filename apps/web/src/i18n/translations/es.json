@@ -23087,5 +23087,18 @@
   "3c308ae0ad70a2b1": "Haz clic derecho en un hilo para abrirlo en su propia ventana.",
   "d5955ff43dc976f4": "Ventanas emergentes de hilos",
   "0419a86dcbff1088": "beta popout emergente separar flotante independiente hilo ventana",
-  "1e4248d235c665e5": "Los totales de Antigravity omiten las llamadas a subagentes registradas solo en las transcripciones."
+  "1e4248d235c665e5": "Los totales de Antigravity omiten las llamadas a subagentes registradas solo en las transcripciones.",
+  "1e4248d235c665e5": "Los totales de Antigravity omiten las llamadas a subagentes registradas solo en las transcripciones.",
+  "efddc3e02a35bca2": ["'", ["name"], "' está vacío."],
+  "b161cd4c37942d36": [
+    "GitHub no admite '",
+    ["name"],
+    "'. Adjunta archivos PNG, JPEG, GIF, WebP, SVG, MP4, MOV o WebM."
+  ],
+  "150c59747cd2f473": "No se pudo adjuntar el archivo",
+  "12aa207e000c1db5": "Espera a que terminen de subirse los archivos antes de enviar.",
+  "eab63091b361d29e": "Adjuntar archivos al Markdown",
+  "0aee08e67710bcda": "Subiendo archivo…",
+  "205d85cace37378e": ["Subiendo ", ["count"], " archivos…"],
+  "17b77a74e2e599a1": "Adjunta, pega o suelta archivos"
 }

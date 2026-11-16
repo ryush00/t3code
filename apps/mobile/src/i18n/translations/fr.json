@@ -13974,5 +13974,17 @@
   "5a6ecd53c23f1ef1": [["address"], " · associé directement"],
   "d26940b4c84bc412": "Impossible d’associer directement",
   "cf60d69dc03bf548": "Cette route a été modifiée ou supprimée pendant l’association.",
-  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions."
+  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions.",
+  "1e4248d235c665e5": "Les totaux d'Antigravity omettent les appels de sous-agents enregistrés uniquement dans les transcriptions.",
+  "efddc3e02a35bca2": ["'", ["name"], "' est vide."],
+  "b161cd4c37942d36": [
+    "'",
+    ["name"],
+    "' n'est pas pris en charge par GitHub. Joignez des fichiers PNG, JPEG, GIF, WebP, SVG, MP4, MOV ou WebM."
+  ],
+  "205d85cace37378e": ["Envoi de ", ["count"], " fichiers…"],
+  "0aee08e67710bcda": "Envoi du fichier…",
+  "ecdd1c37345b5114": "Joindre un fichier",
+  "4fd2cf228067c2f3": "Impossible d'ouvrir la photothèque",
+  "cb6ab777b41cbc85": "Impossible d'ouvrir le sélecteur de fichiers"
 }

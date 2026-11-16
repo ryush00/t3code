@@ -23162,5 +23162,18 @@
   "3c308ae0ad70a2b1": "Klicke mit der rechten Maustaste auf einen Thread, um ihn in einem eigenen Fenster zu öffnen.",
   "d5955ff43dc976f4": "Thread-Pop-out-Fenster",
   "0419a86dcbff1088": "beta popout ablösen schwebend eigenständig thread fenster",
-  "1e4248d235c665e5": "Antigravity-Summen lassen Subagent-Aufrufe aus, die nur in Transkripten erfasst sind."
+  "1e4248d235c665e5": "Antigravity-Summen lassen Subagent-Aufrufe aus, die nur in Transkripten erfasst sind.",
+  "1e4248d235c665e5": "Antigravity-Summen lassen Subagent-Aufrufe aus, die nur in Transkripten erfasst sind.",
+  "efddc3e02a35bca2": ["'", ["name"], "' ist leer."],
+  "b161cd4c37942d36": [
+    "'",
+    ["name"],
+    "' wird von GitHub nicht unterstützt. Hänge PNG-, JPEG-, GIF-, WebP-, SVG-, MP4-, MOV- oder WebM-Dateien an."
+  ],
+  "150c59747cd2f473": "Datei konnte nicht angehängt werden",
+  "12aa207e000c1db5": "Warte, bis die Datei-Uploads abgeschlossen sind, bevor du absendest.",
+  "eab63091b361d29e": "Dateien an Markdown anhängen",
+  "0aee08e67710bcda": "Datei wird hochgeladen…",
+  "205d85cace37378e": [["count"], " Dateien werden hochgeladen…"],
+  "17b77a74e2e599a1": "Dateien anhängen, einfügen oder ablegen"
 }
