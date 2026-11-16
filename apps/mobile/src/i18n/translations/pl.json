@@ -15253,5 +15253,16 @@
   ],
   "c868b348e6b2f4b0": "Usuń z kolejki",
   "a8edc9a3b31cf829": "Usuń z kolejki?",
-  "1e4248d235c665e5": "Sumy Antigravity pomijają wywołania subagentów zapisane wyłącznie w transkryptach."
+  "1e4248d235c665e5": "Sumy Antigravity pomijają wywołania subagentów zapisane wyłącznie w transkryptach.",
+  "efddc3e02a35bca2": ["Plik '", ["name"], "' jest pusty."],
+  "b161cd4c37942d36": [
+    "Plik '",
+    ["name"],
+    "' nie jest obsługiwany w GitHub. Załącz pliki PNG, JPEG, GIF, WebP, SVG, MP4, MOV lub WebM."
+  ],
+  "205d85cace37378e": ["Przesyłanie ", ["count"], " plików…"],
+  "0aee08e67710bcda": "Przesyłanie pliku…",
+  "ecdd1c37345b5114": "Załącz plik",
+  "4fd2cf228067c2f3": "Nie udało się otworzyć biblioteki zdjęć",
+  "cb6ab777b41cbc85": "Nie udało się otworzyć okna wyboru plików"
 }
