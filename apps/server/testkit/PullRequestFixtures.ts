@@ -152,6 +152,7 @@ export function pullRequestServiceTestLayer(
     checkLogs: unused("PullRequestService.checkLogs"),
     rerunChecks: unused("PullRequestService.rerunChecks"),
     update: unused("PullRequestService.update"),
+    uploadAttachment: unused("PullRequestService.uploadAttachment"),
     comment: unused("PullRequestService.comment"),
     updateComment: unused("PullRequestService.updateComment"),
     submitReview: unused("PullRequestService.submitReview"),
