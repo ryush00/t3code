@@ -181,6 +181,26 @@ const extractAntigravitySubagentUpdate: NonNullable<AcpAdapterFlavor["extractSub
   };
 };
 
+// agy wakes an ended turn only when a background command exits, so a dev server it waits on never wakes it.
+const ANTIGRAVITY_LONG_RUNNING_COMMAND_INSTRUCTIONS = `<long_running_commands>
+A dev server, watcher, or other command that keeps running never finishes, so no background completion will wake you while it runs. Never end your turn waiting for one. After you start it, wait for it to be ready with a command that exits, such as \`for i in $(seq 60); do curl -sf http://127.0.0.1:3000 >/dev/null && break; sleep 2; done\`, then continue in the same turn. If it never becomes ready, say so.
+</long_running_commands>`;
+
+type PromptPayload = Parameters<AcpSessionRuntime.AcpSessionRuntime["Service"]["prompt"]>[0];
+
+// The ACP adapter resends runtime instructions on a session's first turn, after compaction and on
+// change; extra instructions follow them so the agent's history keeps one current copy.
+const withTurnInstructions = (payload: PromptPayload, instructions: string): PromptPayload => {
+  const index = payload.prompt.findIndex(
+    (block) => block.type === "text" && block.text.startsWith("<runtime_info>"),
+  );
+  return index === -1
+    ? payload
+    : {
+        ...payload,
+        prompt: payload.prompt.toSpliced(index, 0, { type: "text", text: instructions }),
+      };
+};
 interface AntigravityFlavorServices {
   readonly random: SecureRandom.SecureRandom["Service"];
   readonly fileSystem: FileSystem.FileSystem;
@@ -199,6 +219,8 @@ export function makeAntigravityAcpAdapterFlavor(
   ];
   const makeRuntime = Effect.fn("AntigravityAdapter.makeRuntime")(
     function* (input: AcpAdapterRuntimeInput) {
+      // Set on start: whether this agent drops the system-prompt append, so instructions ride the turns.
+      let instructionsInTurns = false;
       const scope = yield* Scope.fork(yield* Effect.scope);
       const profileMcpLogFile =
         profileDirectory === undefined
@@ -218,7 +240,10 @@ export function makeAntigravityAcpAdapterFlavor(
             ...input,
             ...(profileMcpLogFile === undefined ? {} : { profileMcpLogFile }),
             clientFileReads: true,
-            sessionSystemPromptAppend: PULL_REQUEST_LINKING_INSTRUCTIONS,
+            sessionSystemPromptAppend: [
+              ANTIGRAVITY_LONG_RUNNING_COMMAND_INSTRUCTIONS,
+              PULL_REQUEST_LINKING_INSTRUCTIONS,
+            ].join("\n\n"),
             eagerMcpServers: ["t3-code"],
           }),
         )
@@ -272,9 +297,12 @@ export function makeAntigravityAcpAdapterFlavor(
             ),
           ),
         prompt: Effect.fn("AntigravityAdapter.prompt")(function* (
-          payload: Parameters<typeof runtime.prompt>[0],
+          inputPayload: Parameters<typeof runtime.prompt>[0],
           promptOptions?: Parameters<typeof runtime.prompt>[1],
         ) {
+          const payload = instructionsInTurns
+            ? withTurnInstructions(inputPayload, ANTIGRAVITY_LONG_RUNNING_COMMAND_INSTRUCTIONS)
+            : inputPayload;
           if (startupDone || profileDirectory === undefined || profileMcpLogFile === undefined) {
             reads.reset();
             return yield* prompt(payload, promptOptions);
@@ -378,7 +406,9 @@ export function makeAntigravityAcpAdapterFlavor(
                 errorMessage: "The Antigravity session belongs to another workspace.",
               });
             }
-            return yield* runtime.start();
+            const started = yield* runtime.start();
+            instructionsInTurns = !antigravityAppendsSystemPrompt(started.initializeResult);
+            return started;
           },
           Effect.tap(
             (started) =>
