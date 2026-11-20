@@ -507,7 +507,11 @@ const ready = Effect.gen(function* () {
   const opened = yield* broker.invoke<PreviewAutomationStatus>({
     scope,
     operation: "open",
-    input: { reuseExistingTab: false, show: false },
+    input: {
+      ...(desktopRendersNext ? { profileId: "default" } : {}),
+      reuseExistingTab: false,
+      show: false,
+    },
   });
   const tabId = PreviewTabId.make(opened.tabId!);
   return { browser, broker, tabId };
@@ -631,7 +635,12 @@ it.effect("preview_open fails within a minute when a desktop page stops answerin
         .invoke<PreviewAutomationStatus>({
           scope,
           operation: "open",
-          input: { url: "http://localhost:1337/", reuseExistingTab: false, open: false },
+          input: {
+            profileId: "default",
+            url: "http://localhost:1337/",
+            reuseExistingTab: false,
+            open: false,
+          },
         })
         .pipe(
           Effect.flip,
@@ -718,7 +727,7 @@ it.effect("an implicit open never replaces the agent's own tab while it reconnec
         broker.invoke<PreviewAutomationStatus>({
           scope: session,
           operation: "open",
-          input: { open: false },
+          input: { ...(desktopRendersNext ? { profileId: "default" } : {}), open: false },
         });
       const other = asSession("agent-b");
 
@@ -889,17 +898,31 @@ it.effect("a tab the desktop does not draw is marked headless, so the desktop st
       const { broker, tabId } = yield* ready;
       const manager = yield* Manager.PreviewManager;
       desktopRendersNext = true;
-      const desktopTab = yield* broker.invoke<PreviewAutomationStatus>({
+      const defaultAgentTab = yield* broker.invoke<PreviewAutomationStatus>({
         scope,
         operation: "open",
         input: { reuseExistingTab: false, show: false },
+      });
+      const incognitoAgentTab = yield* broker.invoke<PreviewAutomationStatus>({
+        scope,
+        operation: "open",
+        input: { profileId: "incognito", reuseExistingTab: false, show: false },
+      });
+      // Agent tabs stay headless unless a logged-in desktop profile is explicitly requested.
+      const desktopTab = yield* broker.invoke<PreviewAutomationStatus>({
+        scope,
+        operation: "open",
+        input: { profileId: "default", reuseExistingTab: false, show: false },
       });
       const { sessions } = yield* manager.list({ threadId: scope.thread.threadId });
       const headlessOf = (id: string | null) =>
         sessions.find((session) => session.tabId === id)?.headless;
 
       expect(headlessOf(tabId)).toBe(true);
+      expect(headlessOf(defaultAgentTab.tabId)).toBe(true);
+      expect(headlessOf(incognitoAgentTab.tabId)).toBe(true);
       expect(headlessOf(desktopTab.tabId)).toBeUndefined();
+      expect(desktopConnections).toHaveLength(1);
     }),
   ).pipe(Effect.provide(layer)),
 );
@@ -914,7 +937,7 @@ it.effect(
         const desktopTab = yield* broker.invoke<PreviewAutomationStatus>({
           scope,
           operation: "open",
-          input: { reuseExistingTab: false, show: false },
+          input: { profileId: "default", reuseExistingTab: false, show: false },
         });
         const headlessTab = yield* broker.invoke<PreviewAutomationStatus>({
           scope,
@@ -3728,7 +3751,7 @@ it.live("a desktop tab's first snapshot lists what its page logged and requested
       const { tabId } = yield* broker.invoke<PreviewAutomationStatus>({
         scope,
         operation: "open",
-        input: { url, reuseExistingTab: false, open: false },
+        input: { profileId: "default", url, reuseExistingTab: false, open: false },
       });
       const snapshot = yield* broker.invoke<PreviewAutomationSnapshotMetadata>({
         scope,
@@ -3832,7 +3855,7 @@ it.effect("a desktop tab reports the size the desktop draws after a resize", () 
       const opened = yield* broker.invoke<PreviewAutomationStatus>({
         scope,
         operation: "open",
-        input: { reuseExistingTab: false, show: false },
+        input: { profileId: "default", reuseExistingTab: false, show: false },
       });
       const tabId = PreviewTabId.make(opened.tabId!);
       const { context } = desktopConnections.at(-1)!;
@@ -4600,7 +4623,7 @@ it.effect("a full server takes back the slot of the longest idle agent tab nobod
         return broker.invoke<PreviewAutomationStatus>({
           scope: asSession(providerSessionId),
           operation: "open",
-          input: { reuseExistingTab: false, open: false },
+          input: { profileId: "default", reuseExistingTab: false, open: false },
         });
       };
       const opened: Array<string> = [];
@@ -4808,7 +4831,7 @@ it.effect("preview_open rejects a desktop navigation that failed before automati
         .invoke<PreviewAutomationStatus>({
           scope,
           operation: "open",
-          input: { url: failure.url, reuseExistingTab: false, open: false },
+          input: { url: failure.url, profileId: "default", reuseExistingTab: false, open: false },
         })
         .pipe(Effect.flip);
       expect(error).toMatchObject({
